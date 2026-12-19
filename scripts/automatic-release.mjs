@@ -171,7 +171,7 @@ export function releaseVersion(manifests, tags, changelog) {
 // narrow: build-cli, packaging, updater and macOS signing code affect the product.
 export function isProductPath(path) {
   return !(/^(?:docs\/|docs-site\/|\.github\/)/.test(path) ||
-    /^(?:[^/]+\.md|LICENSE(?:\.[^/]+)?|\.gitignore|\.gitattributes)$/.test(path) ||
+    /^(?:[^/]+\/)*(?:[^/]+\.md|LICENSE(?:\.[^/]+)?|\.gitignore|\.gitattributes)$/.test(path) ||
     /^scripts\/(?:automatic-release|documentation-release|release(?:-build-cache|-downloads|-assembly|-test-plan)?|configure-release|migrate-release-environment|rust-dependency-cache|test-profile-ab|pr-test-plan|parallel-cli)(?:\.node-test)?\.mjs$/.test(path) ||
     ['scripts/rust-dependency-archive.py', 'scripts/run-pr-e2e.py', 'tests/local-jev-e2e.py'].includes(path) || path === 'scripts/fixtures/documentation-history.json');
 }

@@ -16,11 +16,11 @@ Chrome/Edge 包使用"加载已解压的扩展程序"方式安装。Safari 源�
 
 可分发的 Safari 应用必须先使用 Developer ID 证书签名、通过 Apple 公证，并在打包前完成 stapler 装订。用 `node browser-extension/package-safari-dmg.mjs "<app-path>" "<output.dmg>"` 创建 DMG，然后同样对 DMG 进行签名、公证和装订。保存的 Finder 布局会显示应用和一个指向"应用程序"的快捷方式；该打包器只使用 macOS 工具，不会更改 Safari 设置。浏览器商店的发布是独立的流程。
 
-将构建好的 Safari 应用复制到发布目录，然后用 `node browser-extension/sign-safari.mjs sign "<app-path>" "<Developer ID identity>"` 签名。此操作会保留每个 Xcode target 的有效 entitlements，并移除调试器访问权限。安装助手应用需要 `com.apple.security.network.client` 才能启动 WebKit；如果只用文件保存相关的 entitlements 对两个 target 重新签名，会移除该设置，导致安装助手窗口空白。用 `node browser-extension/sign-safari.mjs verify "<app-path>"`、`xcrun stapler validate` 和 `spctl --assess --type execute` 验证最终应用。挂载最终 DMG，把应用复制到"应用程序"，并启动安装后的副本，检查语言选择器和扩展状态是否显示：启用状态下点击 Done 应关闭安装助手，禁用状态下应提供 Safari 设置入口。
+将构建好的 Safari 应用复制到发布目录，然后用 `node browser-extension/sign-safari.mjs sign "<app-path>" "<Developer ID identity>"` 签名。此操作会保留每个 Xcode target 的有效 entitlements，并移除调试器访问权限。安装助手应用需要 `com.apple.security.network.client` 才能启动 WebKit；如果只用文件保存相关的 entitlements 对两个 target 重新签名，会移除该设置，导致安装助手窗口空白。用 `node browser-extension/sign-safari.mjs verify "<app-path>"`、`xcrun stapler validate` 和 `spctl --assess --type execute` 验证最终应用。挂载最终 DMG，把应用复制到"应用程序"，并启动安装后的副本，检查语言选择器和扩展状态是否显示：启用状态下点击"完成"（Done）应关闭安装助手，禁用状态下应提供 Safari 设置入口。
 
 ## 保存行为
 
-- 右键菜单会在浏览器窗口中央打开一个 520 × 660 的预览窗口，内含原始网页的抓取结果。没有工具栏剪藏按钮，也没有相关设置开关。安装和更新不会自定义 Safari 的地址栏或工具栏布局；使用时只需网页右键菜单即可。浏览器自身仍可能显示其扩展管理入口，Safari 用户可以从工具栏移除它，Chrome/Edge 用户可以取消固定。右键菜单不使用浏览器操作弹窗。窗口显示标题、来源 URL、Markdown 内容和目标位置。点击"保存"前不会写入任何文件；点击"取消"或关闭窗口会丢弃预览内容。即使来源标签页发生变化或关闭，保存仍使用预览时的内容。
+- 右键菜单会在浏览器窗口中央打开一个 520 × 660 的预览窗口，内含原始网页内容。没有工具栏剪藏按钮，也没有相关设置开关。安装和更新不会自定义 Safari 的地址栏或工具栏布局；使用时只需网页右键菜单即可。浏览器自身仍可能显示其扩展管理入口，Safari 用户可以从工具栏移除它，Chrome/Edge 用户可以取消固定。右键菜单不使用浏览器操作弹窗。窗口显示标题、来源 URL、Markdown 内容和目标位置。点击"保存"前不会写入任何文件；点击"取消"或关闭窗口会丢弃预览内容。即使来源标签页发生变化或关闭，保存仍使用预览时的内容。
 - Chrome/Edge：需要 `downloads` 权限，保存到浏览器默认下载目录，可选择"另存为"对话框。
 - Safari：需要 `nativeMessaging` 权限，原生处理程序随扩展自身的应用一起提供。其沙箱允许写入用户授权的文件夹和系统"下载"目录，不涉及任何 SAG Wiki 连接。
 - 默认保存位置为 `Documents/sag-wiki/clippings`。Safari 直接写入这个固定目录，不使用书签或文件夹选择器，依靠限定在 `/Documents/sag-wiki/` 的沙箱例外实现；它解析的是真实用户主目录，而非应用容器。macOS 仍可能弹出自身的"文稿"访问权限提示。Chrome/Edge 在首次保存时确认默认文件夹。自定义目标位置使用浏览器目录句柄或 Safari 安全作用域书签。设置项的更改在点击"保存设置"之前都只是草稿；只有在应用目标位置更改之后才会出现索引提示。可选的"下载"模式使用相对子目录 `clippings`。
