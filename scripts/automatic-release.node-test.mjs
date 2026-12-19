@@ -187,7 +187,7 @@ test('validates historical schema-1 trees but refuses new schema-1 preparation a
 
 test('classifies docs/CI-only pushes independently of cumulative unreleased product changes', () => {
   for (const path of ['docs/zh-CN/release.md', 'docs-site/package-lock.json', '.github/workflows/automatic-release.yml',
-    'CHANGELOG.md', 'AGENTS.md', 'scripts/automatic-release.mjs', 'scripts/automatic-release.node-test.mjs', 'scripts/release.mjs',
+    'CHANGELOG.md', 'AGENTS.md', 'browser-extension/README.md', 'scripts/automatic-release.mjs', 'scripts/automatic-release.node-test.mjs', 'scripts/release.mjs',
     'scripts/release-build-cache.node-test.mjs', 'scripts/test-profile-ab.mjs', 'scripts/test-profile-ab.node-test.mjs',
     'scripts/parallel-cli.mjs', 'scripts/parallel-cli.node-test.mjs', 'scripts/rust-dependency-cache.mjs',
     'scripts/rust-dependency-cache.node-test.mjs', 'scripts/rust-dependency-archive.py', 'scripts/run-pr-e2e.py', 'tests/local-jev-e2e.py', 'scripts/pr-test-plan.mjs', 'scripts/pr-test-plan.node-test.mjs', 'scripts/configure-release.mjs', 'scripts/migrate-release-environment.mjs']) assert.equal(isProductPath(path), false, path);
